@@ -8,7 +8,7 @@ from github import Github
 
 GH_TOKEN = os.getenv("GH_TOKEN")
 GH_COMMIT = os.getenv("GITHUB_SHA")
-REPOSITORY = os.getenv("GITHUB_REPOSITORY") or "conan-io/conan-package-tools"
+REPOSITORY = os.getenv("GITHUB_REPOSITORY") or "boussaffawalid/conan-package-tools"
 TAG = "changelog:"
 DOCS_TAG = "docs:"
 
