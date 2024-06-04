@@ -21,7 +21,10 @@ if [[ "$(uname -s)" == 'Darwin' ]]; then
             pyenv install 3.7.13
             pyenv virtualenv 3.7.13 conan
             ;;
-
+        py311)
+            pyenv install 3.11.9
+            pyenv virtualenv 3.11.9 conan
+            ;;
     esac
     pyenv rehash
     pyenv activate conan

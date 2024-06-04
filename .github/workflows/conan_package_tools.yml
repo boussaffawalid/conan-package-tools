@@ -7,7 +7,7 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { name: "Conan Stable - Python 3.7", python: 3.7, toxenv: "py37-conan-latest", pyver: "py37" }
+          - { name: "Conan Stable - Python 3.11", python: 3.11, toxenv: "py311-conan-latest", pyver: "py311" }
     steps:
     - uses: actions/checkout@v2
     - name: Set up Python
@@ -36,7 +36,7 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { name: "Conan Stable - Python 3.7", python: 3.7, toxenv: "py37-conan-latest", pyver: "py37" }
+          - { name: "Conan Stable - Python 3.11", python: 3.11, toxenv: "py311-conan-latest", pyver: "py311" }
     steps:
     - uses: actions/checkout@v2
     - name: Set up Python
@@ -66,7 +66,7 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { name: "Conan Stable - Python 3.7", python: 3.7, toxenv: "py37-conan-latest", pyver: "py37" }
+          - { name: "Conan Stable - Python 3.11", python: 3.11, toxenv: "py311-conan-latest", pyver: "py311" }
     steps:
     - uses: actions/checkout@v2
     - name: Set up Python
@@ -95,7 +95,7 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { name: "Conan Develop - Python 3.7", python: 3.7, toxenv: "py37-conan-dev", pyver: "py37" }
+          - { name: "Conan Develop - Python 3.11", python: 3.11, toxenv: "py311-conan-dev", pyver: "py311" }
     steps:
     - uses: actions/checkout@v2
     - name: Set up Python
@@ -126,7 +126,7 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { name: "Conan Develop - Python 3.7", python: 3.7, toxenv: "py37-conan-dev", pyver: "py37" }
+          - { name: "Conan Develop - Python 3.11", python: 3.11, toxenv: "py311-conan-dev", pyver: "py311" }
     steps:
     - uses: actions/checkout@v2
     - name: Set up Python
@@ -157,7 +157,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v2
       with:
-        python-version: 3.7
+        python-version: 3.11
     - name: Install dependencies
       run: pip install pygithub
     - name: Generate changelog

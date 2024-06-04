@@ -148,7 +148,8 @@ class ConanMultiPackager(object):
                  skip_recipe_export=False,
                  update_dependencies=None,
                  lockfile=None,
-                 global_conf=None):
+                 global_conf=None,
+                 version_alias=None):
 
         conan_version = get_client_version()
 
@@ -214,6 +215,7 @@ class ConanMultiPackager(object):
         self.partial_reference = reference or os.getenv("CONAN_REFERENCE", None)
         self.channel = self._get_specified_channel(channel, reference)
         self.conanfile = conanfile or os.getenv("CONAN_CONANFILE", "conanfile.py")
+        self.version_alias = version_alias or os.getenv("CPT_VERSION_ALIAS", None)
 
         if self.partial_reference:
             if "@" in self.partial_reference:
@@ -709,6 +711,7 @@ class ConanMultiPackager(object):
                                  update_dependencies=self.update_dependencies,
                                  profile_build_abs_path=profile_build_abs_path,
                                  global_conf=self.global_conf,
+                                 version_alias=self.version_alias
                                  )
                 r.run()
                 self._packages_summary.append({"configuration":  build, "package" : r.results})
@@ -752,6 +755,7 @@ class ConanMultiPackager(object):
                                        profile_build_text=profile_build_text,
                                        base_profile_build_text=base_profile_build_text,
                                        global_conf=self.global_conf,
+                                       version_alias=self.version_alias,
                                        cwd=self.cwd)
 
                 r.run(pull_image=not pulled_docker_images[docker_image],

@@ -1206,6 +1206,7 @@ Check [Conan Build policies](https://docs.conan.io/en/latest/mastering/policies.
 - **skip_recipe_export**: If True, the package recipe will only be exported on the first build. Default [False]
 - **update_dependencies**: Update all dependencies before building e.g conan create -u
 - **global_conf**: A list with values to be added to `global.conf` file
+- **version_alias**: Create a version alias for created packages. For example: if CPT_VERSION_ALIAS=latest, the package alias pkg_name/latest@user/channel will be created.
 
 Upload related parameters:
 
@@ -1374,7 +1375,7 @@ Check [Conan Build policies](https://docs.conan.io/en/latest/mastering/policies.
 - **CPT_UPDATE_DEPENDENCIES**: Update all dependencies before building e.g conan create -u
 - **CONAN_PURE_C**: Set `pure_c` by environment variable, default `True`
 - **CONAN_GLOBAL_CONF**: Add `global.conf` file with listed values e.g '*:tools.cmake.cmaketoolchain:generator=Ninja,tools.system.package_manager:mode=install'
-
+- **CPT_VERSION_ALIAS**: Create a version alias for created packages. For example: if CPT_VERSION_ALIAS=latest, the package alias pkg_name/latest@user/channel will be created.
 
 # Full example
 
