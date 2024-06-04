@@ -241,7 +241,7 @@ class DockerTest(BaseTest):
             with self.assertRaises(Exception) as raised:
                 self.packager.run()
                 self.assertIn("Error updating the image", str(raised.exception))
-                self.assertIn("foobar install conan_package_tools", str(raised.exception))
+                self.assertIn("foobar install pmi_conan_package_tools", str(raised.exception))
 
     @unittest.skipUnless(is_linux_and_have_docker(), "Requires Linux and Docker")
     @unittest.skipIf(is_github_actions(), "FIXME: It fails on Github Actions")

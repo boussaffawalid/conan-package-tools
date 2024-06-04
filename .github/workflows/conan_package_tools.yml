@@ -152,6 +152,8 @@ jobs:
   deploy_release:
     if: startsWith(github.ref, 'refs/tags')
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # IMPORTANT: this permission is mandatory for trusted publishing
     steps:
     - uses: actions/checkout@v2
     - name: Set up Python
@@ -160,8 +162,8 @@ jobs:
         python-version: 3.11
     - name: Install dependencies
       run: pip install pygithub
-    - name: Generate changelog
-      run: python .github/deploy/release_changelog.py
+    # - name: Generate changelog
+    #   run: python .github/deploy/release_changelog.py
     - name: Generate Dist/
       run: python setup.py sdist
     - uses: pypa/gh-action-pypi-publish@release/v1

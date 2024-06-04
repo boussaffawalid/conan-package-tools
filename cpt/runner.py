@@ -273,7 +273,7 @@ class DockerCreateRunner(object):
         commands = []
         # Hack for testing when retrieving cpt from artifactory repo
         if "conan-package-tools" not in self._conan_pip_package:
-            commands.append("%s %s install conan_package_tools==%s "
+            commands.append("%s %s install pmi_conan_package_tools==%s "
                             "--upgrade --no-cache" % (self._sudo_pip_command,
                                                       self._docker_pip_command,
                                                       package_tools_version))
